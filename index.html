@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khusus Untuk Shiraa ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff4757;
+            --gold-glow: #ffd700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; 
+            position: relative;
+            /* HALAMAN PERTAMA */
+            background: radial-gradient(circle at center, #2c0612 0%, #050002 100%);
+            transition: background 2.5s ease;
+        }
+
+        /* --- WADAH BACKGROUND KOLASE ANIMASI --- */
+        .grid-bg-container {
+            position: fixed;
+            top: -10vh; left: -10vw;
+            width: 120vw; height: 120vh;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            padding: 12px;
+            z-index: -2;
+            opacity: 0;
+            /* Animasi pergerakan kolase secara keseluruhan */
+            animation: panSlow 60s linear infinite alternate;
+            transition: opacity 2.5s ease-in-out;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+
+        @keyframes panSlow {
+            0% { transform: translate(0, 0) scale(1.05); }
+            100% { transform: translate(-30px, -20px) scale(1.12); }
+        }
+
+        .grid-item {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            /* Sedikit animasi mengambang pada tiap-tiap foto agar lebih dinamis */
+            animation: floatPhoto 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatPhoto {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(6px) rotate(1deg); }
+        }
+
+        /* --- OVERLAY GRADIENT AGAR TEKS TERBACA JELAS --- */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.8) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 2.5s ease-in-out;
+        }
+
+        /* --- EFEK STARDUST --- */
+        .stardust {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold-glow), 0 0 20px var(--gold-glow);
+            z-index: 0;
+            opacity: 0;
+            animation: driftUp linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes driftUp {
+            0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) translateX(40px) scale(1.5); opacity: 0; }
+        }
+
+        /* --- BAGIAN KONTEN UTAMA --- */
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+        }
+
+        .intro-decor {
+            font-size: 4rem;
+            margin-bottom: 20px; 
+            animation: pulse-glow 1.5s infinite;
+            transition: opacity 0.5s;
+            z-index: 10;
+            pointer-events: none; 
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(1); text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color); }
+            50% { transform: scale(1.15); text-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--primary-color); }
+            100% { transform: scale(1); text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color); }
+        }
+
+        .start-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255, 71, 87, 0.5);
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.2) inset;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            z-index: 11; 
+        }
+
+        .start-btn:hover {
+            background: rgba(255, 71, 87, 0.15);
+            border: 1px solid var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.4), 0 0 20px rgba(255, 71, 87, 0.2) inset;
+        }
+
+        /* --- KARTU UCAPAN --- */
+        .card {
+            background: rgba(255, 255, 255, 0.85); 
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 20px rgba(255,255,255,0.5);
+            max-width: 500px;
+            width: 85%;
+            display: none; 
+            opacity: 0;
+            transform: scale(0.9) translateY(40px);
+            transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1); 
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px); 
+            position: absolute; 
+            z-index: 100;
+        }
+
+        .card.show {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            color: #d11a2a;
+            font-size: 4.5rem;
+            margin-top: 0;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+
+        p {
+            color: #1a1a1a;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            text-align: left;
+            min-height: 130px; 
+            font-weight: 600;
+        }
+
+        /* Animasi Percikan Hati */
+        .heart-burst {
+            position: absolute;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 20px;
+            color: var(--primary-color);
+            animation: burstFirework 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes burstFirework {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--tr)); opacity: 0; }
+        }
+
+        .heart-bg {
+            position: absolute;
+            font-size: 22px;
+            color: rgba(255, 71, 87, 0.8);
+            animation: floatUp linear forwards;
+            z-index: 1; 
+            pointer-events: none;
+            filter: drop-shadow(0 0 5px rgba(255, 71, 87, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg-container" id="gridContainer"></div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="container" id="mainContainer">
+        <div class="intro-decor" id="introDecor">❤️</div>
+        <button class="start-btn" id="startBtn">This message is only for Shiraa 💗💗</button>
+
+        <div class="card" id="messageCard">
+            <h1>Terima Kasih...</h1>
+            <p id="typewriterText"></p>
+        </div>
+    </div>
+
+    <script>
+        // Membangun isi grid kolase foto
+        const gridContainer = document.getElementById('gridContainer');
+        const photos = ['foto1.jpg', 'foto2.jpg', 'foto3.jpg', 'foto4.jpg'];
+
+        // Menambahkan 24 item dalam grid (akan berulang otomatis)
+        for (let i = 0; i < 24; i++) {
+            const item = document.createElement('div');
+            item.classList.add('grid-item');
+            // Mengambil foto secara melingkar
+            item.style.backgroundImage = "url('" + photos[i % photos.length] + "')";
+            gridContainer.appendChild(item);
+        }
+
+        const startBtn = document.getElementById('startBtn');
+        const introDecor = document.getElementById('introDecor');
+        const card = document.getElementById('messageCard');
+        const gridContainerObj = document.getElementById('gridContainer');
+        const overlay = document.getElementById('overlay');
+        const typewriterText = document.getElementById('typewriterText');
+
+        const message = "Hai sayangg, semangattt yaa kuliah nyaa oiyaa maap yaa soal yang semalamm aku udah bikin kamu bad mood jujur aku egoiss yaa hehee, ini sebenarnya aku bikin bukan buat minta maap but i just want to say thank you, aku seneng banget kalo kita bisa deket lagi akuu senengg banget kita bisa komunikasii lagii, i don't know if this will last forever and maybe my way is not the same as the way you want, kita jalanin bareng bareng ya  💗💗";
+        let typingIndex = 0;
+
+        function typeWriter() {
+            if (typingIndex < message.length) {
+                typewriterText.innerHTML += message.charAt(typingIndex);
+                typingIndex++;
+                setTimeout(typeWriter, 55);
+            }
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.classList.add('heart-bg');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 4 + 4 + 's'; 
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+
+        function createStardust() {
+            const dust = document.createElement('div');
+            dust.classList.add('stardust');
+            dust.style.left = Math.random() * 100 + 'vw';
+            dust.style.animationDuration = Math.random() * 5 + 5 + 's';
+            dust.style.background = Math.random() > 0.5 ? '#ffd700' : '#ffb6c1';
+            document.body.appendChild(dust);
+            setTimeout(() => { dust.remove(); }, 10000);
+        }
+
+        function createHeartBurst(e) {
+            const rect = startBtn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 40; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.classList.add('heart-burst');
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+
+                const angle = Math.random() * Math.PI * 2; 
+                const distance = 100 + Math.random() * 250; 
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                heart.style.setProperty('--tx', `${tx}px`);
+                heart.style.setProperty('--ty', `${ty}px`);
+                heart.style.setProperty('--tr', `${Math.random() * 360}deg`);
+                heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 1000);
+            }
+        }
+
+        startBtn.addEventListener('click', (e) => {
+            createHeartBurst(e);
+
+            // Transisi Munculkan Kolase
+            document.body.style.background = "#020001";
+            gridContainerObj.style.opacity = '1';
+            overlay.style.opacity = '1';
+
+            // Hilangkan tombol halaman pertama
+            startBtn.style.opacity = '0';
+            startBtn.style.transform = 'scale(0.8)';
+            startBtn.style.pointerEvents = 'none'; 
+            introDecor.style.opacity = '0';
+
+            setTimeout(() => {
+                startBtn.style.display = 'none';
+                introDecor.style.display = 'none';
+                
+                // Munculkan Kartu
+                card.style.display = 'block';
+                setTimeout(() => {
+                    card.classList.add('show');
+                }, 50);
+
+                // Efek partikel
+                setInterval(createFloatingHeart, 450);
+                setInterval(createStardust, 150);
+                
+                setTimeout(typeWriter, 1200);
+            }, 800);
+        });
+    </script>
+</body>
+</html>
